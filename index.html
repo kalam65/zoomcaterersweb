@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoom Caterers – Fast Catering Enquiry</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #d10000;
+            --primary-dark: #b00000;
+            --primary-light: #ffebee;
+            --accent: #ff9800;
+            --text: #333333;
+            --text-light: #666666;
+            --background: #ffffff;
+            --card-bg: #fafafa;
+            --shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgzMCkiPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+PC9zdmc+');
+            opacity: 0.1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .header img {
+            width: 180px;
+            height: auto;
+            /* Remove filter to show original logo colors */
+            border-radius: 12px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            opacity: 0.9;
+        }
+        
+        .app-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .app-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Carousel Section */
+        .carousel-section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            height: 400px; /* Fixed height for consistency */
+        }
+        
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            position: relative;
+            height: 100%;
+        }
+        
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures images fill container properly */
+            display: block;
+            border-radius: 16px;
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 0 0 16px 16px;
+        }
+        
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .carousel-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 8px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* Form Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .form-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+            align-items: flex-start;
+        }
+        
+        .info-card {
+            flex: 1;
+            min-width: 300px;
+            background: var(--background);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-card h3 i {
+            font-size: 24px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .benefit-item i {
+            color: var(--primary);
+            margin-top: 3px;
+            font-size: 18px;
+        }
+        
+        .benefit-item h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        
+        .benefit-item p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .form-container {
+            flex: 1;
+            min-width: 300px;
+            background: var(--background);
+            border-radius: var(--radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--accent);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            color: var(--primary);
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+        
+        .form-header p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 15px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border-radius: 10px;
+            border: 1.8px solid #e0e0e0;
+            font-size: 16px;
+            background: #f9f9f9;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(209, 0, 0, 0.1);
+        }
+        
+        input::placeholder {
+            color: #aaa;
+        }
+        
+        button.submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        button.submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(209, 0, 0, 0.3);
+        }
+        
+        button.submit-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .whatsapp-note {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .whatsapp-note i {
+            color: #25D366;
+            font-size: 18px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-section {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .header p {
+                font-size: 15px;
+            }
+            
+            .form-container, .info-card {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .carousel-container {
+                height: 300px; /* Smaller height on mobile */
+            }
+            
+            .header img {
+                width: 150px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .carousel-container {
+                height: 250px; /* Even smaller on very small screens */
+            }
+            
+            .header img {
+                width: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <!-- Updated logo URL to the correct one -->
+                <img src="https://play-lh.googleusercontent.com/n17mIouhjVLEkafwhwoCfO8kD-BXhMb_YpgIotiyt4C72sEyhLL6j0s5xCgr6BPdU33Zo3-HNdyFPaaO9oiZfS4" alt="Zoom Caterers Logo">
+            </div>
+            <h1>Zoom Caterers</h1>
+            <p>Delicious food delivered fast for your special events</p>
+            <a href="https://play.google.com/store/apps/details?id=com.gurr.zoomcaterers" class="app-btn">
+                <i class="fab fa-google-play"></i> Download Our App
+            </a>
+        </div>
+    </div>
+
+    <!-- Carousel Section -->
+    <div class="carousel-section">
+        <h2 class="section-title">Explore Our App Features</h2>
+        <div class="carousel-container">
+            <div class="carousel">
+                <div class="carousel-item">
+                    <!-- Using optimized placeholder images with controlled dimensions -->
+                    <img src="https://play-lh.googleusercontent.com/BYDAAzfOfUIwy6b_pzpkASv2MhFEq5PvnN9GhsVbzhPZCCAlN3kGsfxx1mT_n5DA_El1lT0zeaHfoFQQetpzbA=w526-h296-rw" alt="App Screen 1">
+                    <div class="carousel-caption">
+                        <h3>Easy Biryani Selection</h3>
+                        <p>Browse our extensive menu with just a few taps</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://play-lh.googleusercontent.com/KKtHuJbVxMjEOa_pn9k5gn_ZjRuKGQSJxVnRIwOpwAsZJ8YxL6IHSV33G0PaeYVofGEuByJYd5ia2A3cFjnM=w526-h296-rw" alt="App Screen 2">
+                    <div class="carousel-caption">
+                        <h3>Quick Order Process</h3>
+                        <p>Place your order in minutes with our streamlined process</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5JQ1o9hF-Y4ygjMNWy37Ff9mmmys1k-SZKQ&s" alt="App Screen 3">
+                    <div class="carousel-caption">
+                        <h3>Book Order</h3>
+                        <p>book order From Your Location</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400&q=80" alt="App Screen 4">
+                    <div class="carousel-caption">
+                        <h3>Special Offers</h3>
+                        <p>Get exclusive deals and discounts on our app</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlXMK49BPHsIp6fHg0JAuOb1cz-xQMm8f29A&s" alt="App Screen 5">
+                    <div class="carousel-caption">
+                        <h3>Secure Payment</h3>
+                        <p>Multiple secure payment options for your convenience</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="carousel-indicators">
+                <div class="indicator active" data-index="0"></div>
+                <div class="indicator" data-index="1"></div>
+                <div class="indicator" data-index="2"></div>
+                <div class="indicator" data-index="3"></div>
+                <div class="indicator" data-index="4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-section">
+            <!-- Information Card -->
+            <div class="info-card">
+                <h3><i class="fas fa-info-circle"></i> Why Choose Zoom Caterers?</h3>
+                
+                <div class="benefit-item">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                        <h4>Fast Service</h4>
+                        <p>Quick response and timely delivery for your urgent catering needs</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <i class="fas fa-utensils"></i>
+                    <div>
+                        <h4>Quality Food</h4>
+                        <p>Freshly prepared meals using high-quality ingredients</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h4>Any Event Size</h4>
+                        <p>From intimate gatherings to large corporate events</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Wide Coverage</h4>
+                        <p>Serving multiple locations with reliable delivery</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div>
+                        <h4>Competitive Pricing</h4>
+                        <p>Affordable packages without compromising on quality</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enquiry Form -->
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Quick Catering Enquiry</h2>
+                    <p>Fill in the details and we'll contact you shortly</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="people">Number of People</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-users"></i>
+                        <input type="number" id="people" placeholder="e.g., 50" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                        <input type="tel" id="mobile" placeholder="e.g., 9876543210" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Event Location</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="location" placeholder="e.g., Connaught Place, Delhi" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodType">Food Type</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-utensils"></i>
+                        <select id="foodType" required>
+                            <option value="">Select Food Type</option>
+                            <option value="Veg">Vegetarian</option>
+                            <option value="Non-Veg">Non-Vegetarian</option>
+                            <option value="Veg + Non-Veg">Vegetarian + Non-Vegetarian</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="submit-btn" onclick="sendWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                </button>
+                
+                <div class="whatsapp-note">
+                    <i class="fab fa-whatsapp"></i> We'll respond quickly on WhatsApp
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2023 Zoom Caterers. All rights reserved.</p>
+    </div>
+
+    <script>
+        function sendWhatsApp() {
+            const people = document.getElementById("people").value;
+            const mobile = document.getElementById("mobile").value;
+            const location = document.getElementById("location").value;
+            const foodType = document.getElementById("foodType").value;
+
+            if (!people || !mobile || !location || !foodType) {
+                alert("Please fill all fields before submitting.");
+                return;
+            }
+
+            const phoneNumber = "+917208591655";
+
+            const msg =
+`🍽 *Zoom Caterers – New Enquiry*
+
+👥 Number of People: ${people}
+📞 Mobile Number: ${mobile}
+📍 Event Location: ${location}
+🍛 Food Type: ${foodType}
+
+Please share menu & pricing details.`;
+
+            const url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(msg);
+            window.open(url, "_blank");
+        }
+        
+        // Carousel functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.carousel');
+            const items = document.querySelectorAll('.carousel-item');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const indicators = document.querySelectorAll('.indicator');
+            
+            let currentIndex = 0;
+            const totalItems = items.length;
+            let autoSlideInterval;
+            
+            // Function to update carousel position
+            function updateCarousel() {
+                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+                
+                // Update active indicator
+                indicators.forEach((indicator, index) => {
+                    if (index === currentIndex) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Next button click
+            nextBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex + 1) % totalItems;
+                updateCarousel();
+                resetAutoSlide();
+            });
+            
+            // Previous button click
+            prevBtn.addEventListener('click', function() {
+                currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+                updateCarousel();
+                resetAutoSlide();
+            });
+            
+            // Indicator click
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    currentIndex = parseInt(this.getAttribute('data-index'));
+                    updateCarousel();
+                    resetAutoSlide();
+                });
+            });
+            
+            // Auto slide function
+            function startAutoSlide() {
+                autoSlideInterval = setInterval(function() {
+                    currentIndex = (currentIndex + 1) % totalItems;
+                    updateCarousel();
+                }, 5000);
+            }
+            
+            // Reset auto slide timer
+            function resetAutoSlide() {
+                clearInterval(autoSlideInterval);
+                startAutoSlide();
+            }
+            
+            // Start auto slide
+            startAutoSlide();
+            
+            // Add some interactive effects to form
+            const inputs = document.querySelectorAll('input, select');
+            
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.parentElement.classList.remove('focused');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
